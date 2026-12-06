@@ -252,3 +252,74 @@ h3, h4 { line-height: 1.28; }
 .admin-actions { display: flex; gap: .6rem; margin-top: .8rem; }
 .post-quote { margin: 1rem 0 0; padding: .9rem 1.1rem; border-left: 3px solid var(--accent); background: var(--mist); color: var(--body); font-style: italic; }
 .post-quote cite { display: block; margin-top: .45rem; font-style: normal; font-size: .82rem; }
+
+/* 2026-12 restructure: topic sections, role blocks, no label-over-heading */
+.section-title { margin-bottom: 2rem; }
+.stats-section h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+.section-heading h2 { flex: 0 1 auto; }
+.section-intro { max-width: 44ch; color: var(--body); font-size: 1.05rem; }
+.band { background: var(--mist); border-block: 1px solid var(--line); }
+.role { display: grid; grid-template-columns: minmax(12rem, .32fr) minmax(0, 1fr); gap: .8rem 2.4rem; padding-block: 2rem; border-top: 1px solid #adc0ca; }
+.role:first-of-type { border-top-width: 2px; }
+.role-head h3 { font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.3; }
+.role-head .when { margin-top: .4rem; color: var(--accent); font-size: .92rem; font-weight: 700; }
+.role-body { min-width: 0; }
+.role-body > p { color: var(--body); max-width: 68ch; }
+.role-body > .text-link { display: inline-block; margin-top: .9rem; }
+.points { margin: .9rem 0 0; padding-left: 1.1rem; color: var(--body); max-width: 70ch; }
+.points li { padding-block: .3rem; }
+.points strong { color: var(--ink); }
+.points .text-link { white-space: nowrap; }
+.project-grid { margin-top: 2rem; }
+.project h3 { font: 400 clamp(1.3rem, 2.3vw, 1.7rem)/1.2 var(--serif); margin: 0 0 .7rem; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 5vw, 4.5rem); }
+.two-col > article { min-width: 0; }
+.two-col h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+.two-col p { color: var(--body); }
+.band .grade-list li { background: var(--paper); }
+.pos-top { object-position: 50% 8%; }
+.pos-mid { object-position: 50% 40%; }
+.pos-low { object-position: 50% 70%; }
+.beyond-grid { row-gap: 2rem; }
+.dofe-mark { display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: .8rem; background: var(--accent); color: white; font: 400 3.4rem/1 var(--serif); letter-spacing: -.02em; }
+.travel { margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid #adc0ca; }
+.travel-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.travel-head h3 { font-size: 1.15rem; }
+.tutoring-layout { display: flex; justify-content: space-between; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+.tutoring-layout p { margin-top: .75rem; max-width: 60ch; color: var(--body); }
+.speaking-side .event-photo img { aspect-ratio: auto; }
+.community-list .event-photo { margin-top: 1rem; }
+
+/* Hero line drawing: a circuit trace that draws itself once */
+.hero { position: relative; overflow: hidden; }
+.hero .wrap { position: relative; z-index: 1; }
+.trace { position: absolute; inset: auto 0 0 0; width: 100%; height: 60%; pointer-events: none; }
+.trace path { fill: none; stroke: #5d8fab; stroke-width: 1.4; opacity: .55; stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 3.2s ease-out .3s forwards; vector-effect: non-scaling-stroke; }
+.trace path + path { animation-delay: .9s; opacity: .35; }
+.trace circle { fill: #8fc0d8; opacity: 0; animation: dot .4s ease-out 2.6s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes dot { to { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) {
+  .trace path { animation: none; stroke-dashoffset: 0; }
+  .trace circle { animation: none; opacity: .8; }
+}
+
+@media (max-width: 58rem) {
+  .role { grid-template-columns: 1fr; gap: .6rem; }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beyond-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 42rem) {
+  .two-col, .project-grid, .beyond-grid { grid-template-columns: 1fr; }
+  .site-header nav { gap: .35rem .8rem; }
+}
+@media print { .trace { display: none; } }
+.school-list { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: .9rem 0 0; list-style: none; }
+.school-list li { border: 1px solid #c5d5df; padding: .3rem .7rem; font-size: .92rem; font-weight: 650; color: var(--ink); }
+.role-figure { margin-top: 1.2rem; }
+.role-figure img { width: 100%; height: auto; }
+.role-figure figcaption { color: var(--body); font-size: .82rem; margin-top: .3rem; }
+.beyond-grid .chess-mark, .beyond-grid .dofe-mark { color: #fff; }
+.course-list li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .8rem; }
+.course-list span { min-width: 0; }
+@media (max-width: 42rem) { .course-list li { grid-template-columns: 1fr; gap: .1rem; } }
